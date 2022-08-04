@@ -1262,7 +1262,7 @@ Returns the members of a group specified by its id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /members/:groupId
+  * URL: /memberships/:groupId
   * Body: none
 
 * Successful Response: If you ARE the organizer or a co-host of the group. Shows
@@ -1352,8 +1352,8 @@ Request a new membership for a group specified by id.
 
 * Require Authentication: true
 * Request
-  * Method: GET
-  * URL: /members/:groupId/apply
+  * Method: POST
+  * URL: /memberships/:groupId
   * Headers:
     * Content-Type: application/json
   * Body: none
@@ -1425,7 +1425,7 @@ Change the status of a membership for a group specified by id.
     * Current User must already be the organizer
 * Request
   * Method: PATCH
-  * URL: /members/:groupId
+  * URL: /memberships/:groupId/:memberId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1518,8 +1518,8 @@ Delete a membership to a group specified by id.
 * Require proper authorization: Current User must be the host of the group, or
   the user whose membership is being deleted
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: DELETE
+  * URL: /memberships/:groupId/:memberId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1592,8 +1592,8 @@ Returns the attendees of an event specified by its id.
 
 * Require Authentication: false
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: GET
+  * URL: /attendees/:eventId
   * Body: none
 
 * Successful Response: If you ARE the organizer of the group or a member of the
@@ -1686,8 +1686,8 @@ Request attendance for an event specified by id.
 * Require Authentication: true
 * Require Authorization: Current User must be a member of the group
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: POST
+  * URL: /attendees/:eventId
   * Headers:
     * Content-Type: application/json
   * Body: none
@@ -1754,8 +1754,8 @@ Change the status of an attendance for an event specified by id.
 * Require proper authorization: Current User must already be the organizer or
   have a membership to the group with the status of "co-host"
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: PATCH
+  * URL: 
   * Headers:
     * Content-Type: application/json
   * Body:
