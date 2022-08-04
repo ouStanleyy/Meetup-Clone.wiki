@@ -1519,7 +1519,7 @@ Delete a membership to a group specified by id.
   the user whose membership is being deleted
 * Request
   * Method: DELETE
-  * URL: /memberships/:memberId
+  * URL: /groups/:groupId/memberships/:memberId
   * Headers:
     * Content-Type: application/json
   * Body:
