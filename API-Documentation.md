@@ -1593,7 +1593,7 @@ Returns the attendees of an event specified by its id.
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /attendees/:eventId
+  * URL: /event/:eventId/attendees
   * Body: none
 
 * Successful Response: If you ARE the organizer of the group or a member of the
@@ -1687,7 +1687,7 @@ Request attendance for an event specified by id.
 * Require Authorization: Current User must be a member of the group
 * Request
   * Method: POST
-  * URL: /attendees/:eventId
+  * URL: /events/:eventId/attendances
   * Headers:
     * Content-Type: application/json
   * Body: none
@@ -1755,7 +1755,7 @@ Change the status of an attendance for an event specified by id.
   have a membership to the group with the status of "co-host"
 * Request
   * Method: PATCH
-  * URL: 
+  * URL: /events/:eventId/attendances/:userId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1829,8 +1829,8 @@ Delete an attendance to an event specified by id.
 * Require proper authorization: Current User must be the host of the group, or
   the user whose attendance is being deleted
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: DELETE
+  * URL: /events/:eventsId/attendances/:userId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -1901,8 +1901,8 @@ Delete an existing image.
 * Require Authentication: true
 * Require proper authorization: Image must belong to the current user
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: DELETE
+  * URL: /images/:imageId
   * Body: none
 
 * Successful Response
@@ -1937,8 +1937,8 @@ Return events filtered by query parameters.
 
 * Require Authentication: false
 * Request
-  * Method: ?
-  * URL: ?
+  * Method: GET
+  * URL: /events
   * Query Parameters
     * page: integer, minimum: 0, maximum: 10, default: 0
     * size: integer, minimum: 0, maximum: 20, default: 20
