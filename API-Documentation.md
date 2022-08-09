@@ -2,7 +2,7 @@
 
 ## Database Schema Design
 
-`<insert database schema design here>`
+[Database Schema](https://github.com/ouStanleyy/Meetup-Clone/wiki/Database-Schema)
 
 ## API Documentation
 
