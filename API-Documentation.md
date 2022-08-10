@@ -78,7 +78,7 @@ information.
 * Require Authentication: false
 * Request
   * Method: POST
-  * URL: /api/users/login
+  * URL: /api/users/session
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -2017,5 +2017,45 @@ Return events filtered by query parameters.
         "type": "Type must be 'Online' or 'In Person'",
         "startDate": "Start date must be a valid datetime",
       }
+    }
+    ```
+
+## EXTRA FEATURES
+
+### Log Out a User
+
+Logs out a current user.
+
+* Require Authentication: false
+* Request
+  * Method: DELETE
+  * URL: /api/users/session
+  * Headers:
+    * Content-Type: application/json
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully logged out",
+      "statusCode": 200
+    }
+    ```
+
+* Error Response: No active session
+  * Status Code: 401
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "No active session",
+      "statusCode": 401
     }
     ```
