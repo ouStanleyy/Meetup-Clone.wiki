@@ -1463,7 +1463,7 @@ Change the status of a membership for a group specified by id.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "memberId": "Cannot change a membership status to 'pending'"
+        "status": "Cannot change a membership status to 'pending'"
       }
     }
     ```
@@ -1802,8 +1802,11 @@ Change the status of an attendance for an event specified by id.
 
     ```json
     {
-      "message": "Cannot change an attendance status to pending",
-      "statusCode": 400
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "status": "Cannot change a attendance status to 'pending'"
+      }
     }
     ```
 
